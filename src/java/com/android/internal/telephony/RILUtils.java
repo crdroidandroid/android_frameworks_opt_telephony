@@ -3570,6 +3570,7 @@ public class RILUtils {
         if (dnses != null) {
             for (String dns : dnses) {
                 dns = dns.trim();
+                if (dns.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(dns);
@@ -3585,6 +3586,7 @@ public class RILUtils {
         if (gateways != null) {
             for (String gateway : gateways) {
                 gateway = gateway.trim();
+                if (gateway.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(gateway);
@@ -3600,6 +3602,7 @@ public class RILUtils {
         if (pcscfs != null) {
             for (String pcscf : pcscfs) {
                 pcscf = pcscf.trim();
+                if (pcscf.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(pcscf);
@@ -3653,6 +3656,7 @@ public class RILUtils {
         if (result.dnses != null) {
             for (String dns : result.dnses) {
                 dns = dns.trim();
+                if (dns.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(dns);
@@ -3666,6 +3670,7 @@ public class RILUtils {
         if (result.gateways != null) {
             for (String gateway : result.gateways) {
                 gateway = gateway.trim();
+                if (gateway.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(gateway);
@@ -3679,6 +3684,7 @@ public class RILUtils {
         if (result.pcscf != null) {
             for (String pcscf : result.pcscf) {
                 pcscf = pcscf.trim();
+                if (pcscf.isEmpty()) continue;
                 InetAddress ia;
                 try {
                     ia = InetAddresses.parseNumericAddress(pcscf);
