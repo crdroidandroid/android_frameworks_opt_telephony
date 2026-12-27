@@ -389,11 +389,20 @@ public class MultiSimSettingController extends Handler {
         SubscriptionInfo subInfo = mSubscriptionManagerService.getSubscriptionInfo(subId);
         int defaultDataSubId = mSubscriptionManagerService.getDefaultDataSubId();
 
-        // If user is enabling a non-default non-opportunistic subscription, make it default.
-        if (defaultDataSubId != subId && subInfo != null && !subInfo.isOpportunistic() && enable
-                && subInfo.isActive() && setDefaultData) {
+        if (subInfo == null || subInfo.isOpportunistic() || !enable || !subInfo.isActive()
+                || !setDefaultData) {
+            return;
+        }
+
+        // Settings changes the default before enabling data, so record the choice in that case too.
+        // With a single SIM there is no choice to record.
+        if (defaultDataSubId != subId || mPrimarySubList.size() > 1) {
             android.provider.Settings.Global.putInt(mContext.getContentResolver(),
                     SETTING_USER_PREF_DATA_SUB, subId);
+        }
+
+        // If user is enabling a non-default non-opportunistic subscription, make it default.
+        if (defaultDataSubId != subId) {
             mSubscriptionManagerService.setDefaultDataSubId(subId);
         }
     }
