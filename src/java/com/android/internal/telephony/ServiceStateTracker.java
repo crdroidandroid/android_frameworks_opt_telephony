@@ -2900,7 +2900,7 @@ public class ServiceStateTracker extends Handler {
     }
 
     /**
-     * Update the per-SIM Force LTE_CA flag and apply to ServiceState.
+     * Update the per-SIM Force LTE_CA flag. pollStateDone() applies it to ServiceState.
      */
     private void updateForceLteCAState() {
         int phoneId = mPhone.getPhoneId();
@@ -2916,12 +2916,6 @@ public class ServiceStateTracker extends Handler {
             if (DBG) log("Force LTE_CA state changed from " + mForceLteCA + " to " + newForceLteCA);
             
             mForceLteCA = newForceLteCA;
-
-            if (mSS != null) {
-                mSS.setForceLteCA(newForceLteCA);
-                mPhone.notifyServiceStateChanged(mSS);
-            }
-
             pollState();
         }
     }
@@ -2944,6 +2938,9 @@ public class ServiceStateTracker extends Handler {
         if (TelephonyUtils.IS_DEBUGGABLE && mPhone.getTelephonyTester() != null) {
             mPhone.getTelephonyTester().overrideServiceState(mNewSS);
         }
+
+        // Must follow every mNewSS reset and precede the comparisons with mSS.
+        mNewSS.setForceLteCA(mForceLteCA);
 
         NetworkRegistrationInfo networkRegState = mNewSS.getNetworkRegistrationInfo(
                 NetworkRegistrationInfo.DOMAIN_PS, AccessNetworkConstants.TRANSPORT_TYPE_WWAN);
@@ -3153,8 +3150,6 @@ public class ServiceStateTracker extends Handler {
         }
 
         ServiceState oldMergedSS = new ServiceState(mPhone.getServiceState());
-
-        mNewSS.setForceLteCA(mForceLteCA);
 
         mSS = new ServiceState(mNewSS);
 
